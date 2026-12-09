@@ -1,341 +1,552 @@
-const expertise = [
+import { Gallery } from "@/components/Gallery";
+import { StatsBar } from "@/components/StatsBar";
+import { Typewriter } from "@/components/Typewriter";
+
+const interests = [
+  "Interpretable & Human-Centered Machine Learning",
+  "Probabilistic & Statistical Modelling",
+  "Data-Efficient Learning",
+  "Spatio-Temporal Behavioural Modelling",
+  "Computer Vision & Multi-Object Tracking",
+  "Decision-Support Systems",
+];
+
+const jobs = [
   {
-    title: "Artificial Intelligence",
-    copy: "End-to-end AI systems for production — from model design to reliable deployment across real-world products.",
+    role: "Marie Skłodowska-Curie PhD Fellow & Researcher",
+    date: "Aug 2022 – Sep 2026",
+    company: "IRTA (Centre de La Ràpita) & Universitat Rovira i Virgili, Spain",
+    bullets: [
+      "PhD in Computer Science and Mathematics Security. Thesis defended 21 September 2026, Sobresaliente Cum Laude, awarded unanimously.",
+      "Marie Skłodowska-Curie Actions (MSCA) COFUND Martí i Franquès Fellow (GA No. 945413), within EU Horizon 2020 NewTechAqua (GA 862658).",
+      "Developed statistical, probabilistic, and deep learning models (PyTorch, YOLOv8, DeepSORT, OpenCV) for multi-object tracking and spatio-temporal behavioural modelling.",
+      "Trained data-efficient predictive models on finite experimental datasets and validated real-time inference in live production facilities at IRTA La Ràpita.",
+      "Completed a 3-month visiting research secondment at the Institute of Marine Biology, Biotechnology and Aquaculture (HCMR), Crete, Greece.",
+      "Authored EU Horizon 2020 technical deliverables, milestone reports, and peer-reviewed manuscripts in a multidisciplinary European consortium.",
+    ],
   },
   {
-    title: "Deep Learning",
-    copy: "Neural architectures, training pipelines, and evaluation for perception, language, and decision-making systems.",
+    role: "Instructor & Workshop Facilitator — Artificial Intelligence & Robotics",
+    date: "2025",
+    company: "Zeytinburnu Gençlik Merkezi, Istanbul, Turkey",
+    bullets: [
+      "Designed and delivered four technical workshops on applied machine learning, computer vision, and robotics for engineering students.",
+      "Led practical Python laboratory sessions covering neural network training, object detection, and sensor data integration.",
+      "Mentored student project teams through model optimisation and end-to-end software–hardware integration.",
+    ],
   },
   {
-    title: "Agentic AI",
-    copy: "Autonomous agents that plan, use tools, and collaborate — built for robustness, observability, and control.",
-  },
-  {
-    title: "Security in Robotics",
-    copy: "Research-grade focus on securing intelligent robotic systems — integrity, resilience, and trustworthy autonomy.",
+    role: "Senior Software & Mobile Engineer",
+    date: "2015 – 2022",
+    company: "Mobven & technology sector (finance, e-commerce, travel, and utility), Turkey",
+    bullets: [
+      "Designed and shipped production applications in Python, Kotlin, Java, and C++, using Clean Architecture, MVVM/MVI, and SOLID.",
+      "Built scalable backend services, REST APIs, relational databases (MySQL, PHP), and CI/CD pipelines with GitHub Actions.",
+      "Developed modular, reproducible data processing and real-time analytics pipelines.",
+    ],
   },
 ];
 
-const experience = [
+const skillGroups = [
   {
-    org: "Embedica.ai",
-    role: "AI Engineer",
-    period: "2023 — Present",
-    href: "https://embedica.ai",
-    copy: "Building production AI and agentic systems for real products — model development, deep learning workflows, and intelligent automation.",
+    icon: "fas fa-brain",
+    title: "Machine Learning & Data",
+    tags: ["PyTorch", "TensorFlow", "Scikit-learn", "OpenCV", "YOLOv8", "DeepSORT", "Pandas", "NumPy", "SciPy", "Matplotlib", "Seaborn"],
   },
   {
-    org: "Universitat Rovira i Virgili (URV)",
-    role: "PhD · Computer Science & Mathematics",
-    period: "Security in Robotics & AI",
-    href: "https://www.urv.cat",
-    copy: "Doctoral research spanning computer science and mathematics, with emphasis on security in robotics and AI engineering.",
+    icon: "fas fa-code",
+    title: "Programming Languages",
+    tags: ["Python", "C++", "Kotlin", "Java", "SQL", "PHP"],
+  },
+  {
+    icon: "fas fa-network-wired",
+    title: "Systems & Research Tools",
+    tags: ["Linux", "Git", "GitHub Actions", "Docker", "REST APIs", "MySQL", "LaTeX", "Jupyter", "SLURM / HPC", "Unity 3D"],
+  },
+  {
+    icon: "fas fa-fish",
+    title: "Research Focus",
+    tags: ["Multi-Object Tracking", "Spatio-Temporal Behaviour", "Probabilistic Modelling", "Data-Efficient Learning", "Decision-Support Systems", "Aquaculture"],
   },
 ];
 
-const regions = ["Spain", "European Union", "Türkiye"];
-
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-[rgba(244,247,250,0.72)] backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-          <a
-            href="#top"
-            className="font-[family-name:var(--font-instrument)] text-xl tracking-tight text-ink"
-          >
-            Abdul Qadir
-          </a>
-          <nav className="hidden items-center gap-8 text-sm font-medium sm:flex">
-            <a href="#expertise" className="nav-link">
-              Expertise
-            </a>
-            <a href="#experience" className="nav-link">
-              Experience
-            </a>
-            <a href="#availability" className="nav-link">
-              Availability
-            </a>
-            <a href="#contact" className="nav-link">
-              Contact
-            </a>
-          </nav>
-          <a
-            href="mailto:qadirabdul20@yahoo.com"
-            className="text-sm font-semibold text-accent hover:text-accent-bright"
-          >
-            Email
-          </a>
+      <section className="hero" id="home">
+        <div className="hero-container">
+          <div className="hero-content">
+            <div className="hero-badge">
+              <span className="dot" />
+              PhD · Computer Science and Mathematics Security
+            </div>
+            <h1>
+              Abdul
+              <br />
+              <span className="gradient-text">Qadir</span>
+            </h1>
+            <p className="hero-subtitle">
+              I <Typewriter />
+            </p>
+            <div className="hero-affiliation">
+              <span>
+                <i className="fas fa-university" /> Universitat Rovira i Virgili (URV)
+              </span>
+              <span>
+                <i className="fas fa-flask" /> Marie Skłodowska-Curie Fellow, IRTA La Ràpita
+              </span>
+              <span>
+                <i className="fas fa-map-marker-alt" /> Tarragona, Catalonia, Spain
+              </span>
+            </div>
+            <div className="hero-mini-stats">
+              <div className="hero-mini-stat">
+                <i className="fas fa-award" />
+                <div>
+                  <strong>Cum Laude</strong>
+                  <span>Sobresaliente</span>
+                </div>
+              </div>
+              <div className="hero-mini-stat">
+                <i className="fas fa-microscope" />
+                <div>
+                  <strong>MSCA</strong>
+                  <span>COFUND Fellow</span>
+                </div>
+              </div>
+              <div className="hero-mini-stat">
+                <i className="fas fa-code" />
+                <div>
+                  <strong>6+ Years</strong>
+                  <span>Software Engineering</span>
+                </div>
+              </div>
+            </div>
+            <div className="hero-actions">
+              <a href="#publications" className="btn btn-primary">
+                <i className="fas fa-book" /> Publications
+              </a>
+              <a href="#research" className="btn btn-outline">
+                <i className="fas fa-flask" /> Research
+              </a>
+              <a href="/docs/Abdul_Qadir_Academic_CV.pdf" target="_blank" className="btn btn-outline" rel="noreferrer">
+                <i className="fas fa-file-pdf" /> Academic CV
+              </a>
+            </div>
+          </div>
+          <div className="hero-photo-wrapper">
+            <div className="hero-photo">
+              <img src="/images/profile.jpeg" alt="Abdul Qadir" />
+            </div>
+            <div className="floating-badge badge-kotlin">
+              <i className="fas fa-code" /> Python
+            </div>
+            <div className="floating-badge badge-python">
+              <i className="fas fa-brain" /> PyTorch
+            </div>
+            <div className="floating-badge badge-compose">
+              <i className="fas fa-eye" /> Vision
+            </div>
+            <div className="floating-badge badge-vision">
+              <i className="fas fa-diagram-project" /> Tracking
+            </div>
+          </div>
         </div>
-      </header>
+      </section>
 
-      <main id="top" className="flex-1">
-        {/* Hero — one composition, brand first */}
-        <section className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-16 pt-28 sm:px-8 sm:pb-24 lg:items-center lg:pb-20">
-          <div className="hero-orbit" aria-hidden />
-          <div
-            className="pointer-events-none absolute inset-0"
-            aria-hidden
-            style={{
-              background:
-                "radial-gradient(ellipse 55% 40% at 78% 42%, rgba(12,107,92,0.14), transparent 70%)",
-            }}
-          />
-          <div className="relative mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-            <div>
-              <p className="section-label animate-rise">
-                AI Engineer · Researcher · Lleida, Spain
-              </p>
-              <h1 className="animate-rise animate-rise-delay-1 mt-5 font-[family-name:var(--font-instrument)] text-[clamp(3.4rem,11vw,7.5rem)] leading-[0.9] tracking-[-0.03em] text-ink">
-                Abdul
-                <br />
-                Qadir
-              </h1>
-              <span className="brand-underline" aria-hidden />
-              <p className="animate-rise animate-rise-delay-2 mt-8 max-w-xl text-xl leading-relaxed text-ink-soft sm:text-2xl">
-                AI systems that learn, act, and stay secure.
-              </p>
-              <p className="animate-rise animate-rise-delay-3 mt-4 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-                Five years building deep learning and agentic AI — AI Engineer at
-                Embedica, PhD researcher in computer science and mathematics at
-                URV.
-              </p>
-              <div className="animate-rise animate-rise-delay-4 mt-10 flex flex-wrap gap-3">
-                <a href="#contact" className="btn-primary">
-                  Get in touch
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/abdul-qadir-009607bb"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ghost"
-                >
-                  LinkedIn
-                </a>
-              </div>
-            </div>
-
-            <div className="animate-rise animate-rise-delay-3 relative hidden min-h-[22rem] lg:block">
-              <div className="absolute inset-0 overflow-hidden rounded-none">
-                <svg
-                  viewBox="0 0 480 520"
-                  className="h-full w-full"
-                  fill="none"
-                  aria-hidden
-                >
-                  <defs>
-                    <linearGradient id="mesh" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#0c6b5c" stopOpacity="0.35" />
-                      <stop offset="100%" stopColor="#2d4e6e" stopOpacity="0.15" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="480" height="520" fill="url(#mesh)" opacity="0.35" />
-                  {[80, 160, 240, 320, 400].map((x) => (
-                    <line
-                      key={`v-${x}`}
-                      x1={x}
-                      y1="40"
-                      x2={x}
-                      y2="480"
-                      stroke="#132029"
-                      strokeOpacity="0.1"
-                    />
-                  ))}
-                  {[80, 160, 240, 320, 400].map((y) => (
-                    <line
-                      key={`h-${y}`}
-                      x1="40"
-                      y1={y}
-                      x2="440"
-                      y2={y}
-                      stroke="#132029"
-                      strokeOpacity="0.1"
-                    />
-                  ))}
-                  <circle cx="240" cy="260" r="88" stroke="#0c6b5c" strokeOpacity="0.55" />
-                  <circle cx="240" cy="260" r="48" stroke="#132029" strokeOpacity="0.25" />
-                  <circle cx="240" cy="260" r="6" fill="#0c6b5c" />
-                  <path
-                    d="M120 180 C180 120, 300 120, 360 180 C400 220, 400 300, 360 340 C300 400, 180 400, 120 340 C80 300, 80 220, 120 180Z"
-                    stroke="#0c6b5c"
-                    strokeOpacity="0.4"
-                    strokeWidth="1.5"
-                  />
-                  <path
-                    d="M160 260 L240 140 L320 260 L240 380 Z"
-                    stroke="#132029"
-                    strokeOpacity="0.28"
-                  />
-                </svg>
-              </div>
-              <p className="absolute bottom-4 left-4 right-4 font-[family-name:var(--font-instrument)] text-lg italic text-ink-soft">
-                Agentic systems · Deep learning · Trustworthy robotics
-              </p>
-            </div>
+      <div className="featured-strip">
+        <div className="featured-strip-container">
+          <div className="featured-strip-label">
+            <i className="fas fa-flask" /> Research highlights
           </div>
-        </section>
-
-        {/* Expertise */}
-        <section id="expertise" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
-          <div className="mx-auto max-w-6xl">
-            <p className="section-label">Expertise</p>
-            <h2 className="mt-3 max-w-2xl font-[family-name:var(--font-instrument)] text-4xl leading-tight text-ink sm:text-5xl">
-              Where research meets production AI.
-            </h2>
-            <p className="mt-4 max-w-xl text-lg text-muted">
-              A focused practice across intelligent systems — from neural models
-              to secure, agentic deployments.
-            </p>
-            <div className="mt-12 border-b border-line">
-              {expertise.map((item) => (
-                <article key={item.title} className="expertise-row">
-                  <h3 className="text-base font-semibold text-ink">{item.title}</h3>
-                  <p className="text-base leading-relaxed text-ink-soft sm:text-lg">
-                    {item.copy}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Experience */}
-        <section
-          id="experience"
-          className="scroll-mt-24 border-y border-line bg-[rgba(255,255,255,0.4)] px-5 py-20 sm:px-8 sm:py-28"
-        >
-          <div className="mx-auto max-w-6xl">
-            <p className="section-label">Experience</p>
-            <h2 className="mt-3 max-w-2xl font-[family-name:var(--font-instrument)] text-4xl leading-tight text-ink sm:text-5xl">
-              Industry and academia, in parallel.
-            </h2>
-            <div className="mt-14 grid gap-12 lg:grid-cols-2">
-              {experience.map((job) => (
-                <article key={job.org} className="timeline-item">
-                  <p className="text-sm font-semibold tracking-wide text-accent">
-                    {job.period}
-                  </p>
-                  <h3 className="mt-2 font-[family-name:var(--font-instrument)] text-3xl text-ink">
-                    <a
-                      href={job.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="contact-link"
-                    >
-                      {job.org}
-                    </a>
-                  </h3>
-                  <p className="mt-1 text-base font-medium text-ink-soft">{job.role}</p>
-                  <p className="mt-4 max-w-md text-base leading-relaxed text-muted">
-                    {job.copy}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Availability */}
-        <section id="availability" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
-          <div className="mx-auto max-w-6xl">
-            <p className="section-label">Availability</p>
-            <h2 className="mt-3 max-w-2xl font-[family-name:var(--font-instrument)] text-4xl leading-tight text-ink sm:text-5xl">
-              Open for professional work.
-            </h2>
-            <p className="mt-4 max-w-xl text-lg text-muted">
-              Based in Lleida, Spain — available for collaborations, consulting,
-              and engineering engagements across:
-            </p>
-            <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
-              {regions.map((region) => (
-                <li
-                  key={region}
-                  className="font-[family-name:var(--font-instrument)] text-3xl text-ink sm:text-4xl"
-                >
-                  {region}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Contact */}
-        <section
-          id="contact"
-          className="scroll-mt-24 border-t border-line bg-ink px-5 py-20 text-[#eef3f6] sm:px-8 sm:py-28"
-        >
-          <div className="mx-auto max-w-6xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7ecfbf]">
-              Contact
-            </p>
-            <h2 className="mt-3 max-w-2xl font-[family-name:var(--font-instrument)] text-4xl leading-tight sm:text-5xl">
-              Let&apos;s build something rigorous.
-            </h2>
-            <p className="mt-4 max-w-lg text-lg text-[#a8b8c4]">
-              Reach out for professional collaborations, research discussions, or
-              AI engineering work.
-            </p>
-
-            <dl className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-              <div>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-[#7ecfbf]">
-                  Email
-                </dt>
-                <dd className="mt-2">
-                  <a
-                    href="mailto:qadirabdul20@yahoo.com"
-                    className="text-lg text-[#eef3f6] underline-offset-4 hover:underline"
-                  >
-                    qadirabdul20@yahoo.com
-                  </a>
-                </dd>
+          <div className="featured-projects-row">
+            <a
+              href="https://doi.org/10.1016/j.atech.2025.101668"
+              target="_blank"
+              rel="noreferrer"
+              className="featured-project-card"
+            >
+              <div className="fp-icon banking-icon">
+                <i className="fas fa-book-open" />
               </div>
-              <div>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-[#7ecfbf]">
-                  Phone
-                </dt>
-                <dd className="mt-2">
-                  <a
-                    href="tel:+34624568203"
-                    className="text-lg text-[#eef3f6] underline-offset-4 hover:underline"
-                  >
-                    +34 624 568 203
-                  </a>
-                </dd>
+              <div className="fp-info">
+                <h4>Smart Agricultural Technology</h4>
+                <p>Journal article · 2025</p>
               </div>
-              <div>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-[#7ecfbf]">
-                  Location
-                </dt>
-                <dd className="mt-2 text-lg">Lleida, Spain</dd>
+            </a>
+            <a href="#experience" className="featured-project-card">
+              <div className="fp-icon lifestyle-icon">
+                <i className="fas fa-award" />
               </div>
-              <div>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-[#7ecfbf]">
-                  LinkedIn
-                </dt>
-                <dd className="mt-2">
-                  <a
-                    href="https://www.linkedin.com/in/abdul-qadir-009607bb"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-lg text-[#eef3f6] underline-offset-4 hover:underline"
-                  >
-                    abdul-qadir-009607bb
-                  </a>
-                </dd>
+              <div className="fp-info">
+                <h4>MSCA COFUND</h4>
+                <p>Martí i Franquès Fellow</p>
               </div>
-            </dl>
+            </a>
+            <a href="#experience" className="featured-project-card">
+              <div className="fp-icon energy-icon">
+                <i className="fas fa-water" />
+              </div>
+              <div className="fp-info">
+                <h4>NewTechAqua</h4>
+                <p>Horizon 2020 · IRTA</p>
+              </div>
+            </a>
           </div>
-        </section>
-      </main>
-
-      <footer className="border-t border-white/10 bg-ink px-5 py-6 text-sm text-[#7a8b98] sm:px-8">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Abdul Qadir</p>
-          <p>AI Engineer · PhD Researcher · Embedica.ai · URV</p>
         </div>
-      </footer>
+      </div>
+
+      <StatsBar />
+
+      <section className="about-section" id="about">
+        <div className="section-container">
+          <div className="section-header">
+            <div className="section-label">
+              <i className="fas fa-user" /> About Me
+            </div>
+            <h2 className="section-title">Computer Science, Machine Learning & Computer Vision</h2>
+          </div>
+          <div className="about-grid">
+            <div className="about-text fade-in">
+              <p>
+                Computer scientist and machine learning researcher with a <strong>PhD in Computer Science and Mathematics Security</strong>{" "}
+                (Sobresaliente Cum Laude, Universitat Rovira i Virgili) and four years of doctoral research as a{" "}
+                <strong>Marie Skłodowska-Curie (MSCA) COFUND Fellow at IRTA</strong>.
+              </p>
+              <p>
+                The thesis, defended on 21 September 2026, covers machine learning and computer vision for multi-object
+                tracking, spatio-temporal behaviour analysis, and predictive modelling in aquaculture. The work was
+                conducted at IRTA, Centre de La Ràpita, with a three-month visiting secondment at HCMR in Crete.
+              </p>
+              <p>
+                This research sits alongside <strong>6+ years of software engineering</strong> (2015–2022), building
+                production systems in Python, Kotlin, Java, and C++ across finance, e-commerce, travel, and utility
+                products.
+              </p>
+              <div id="research">
+                <h3 className="research-heading">
+                  <i className="fas fa-microscope" /> Research Interests
+                </h3>
+                <div className="research-interests">
+                  {interests.map((item) => (
+                    <span className="research-tag" key={item}>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="info-cards fade-in fade-in-delay-2">
+              <div className="info-card">
+                <div className="info-card-icon">
+                  <i className="fas fa-graduation-cap" />
+                </div>
+                <div>
+                  <h4>Doctorate</h4>
+                  <p>
+                    PhD, Computer Science and Mathematics Security
+                    <br />
+                    URV · Aug 2022 – Sep 2026 · Sobresaliente Cum Laude
+                  </p>
+                </div>
+              </div>
+              <div className="info-card">
+                <div className="info-card-icon">
+                  <i className="fas fa-flask" />
+                </div>
+                <div>
+                  <h4>Fellowship</h4>
+                  <p>MSCA COFUND Martí i Franquès Fellow (GA 945413). Research hosted at IRTA La Ràpita under NewTechAqua (GA 862658).</p>
+                </div>
+              </div>
+              <div className="info-card">
+                <div className="info-card-icon">
+                  <i className="fas fa-brain" />
+                </div>
+                <div>
+                  <h4>Thesis</h4>
+                  <p>
+                    Machine learning and computer vision for multi-object tracking, spatio-temporal behaviour analysis,
+                    and predictive modelling in aquaculture.
+                  </p>
+                </div>
+              </div>
+              <div className="info-card">
+                <div className="info-card-icon">
+                  <i className="fas fa-globe" />
+                </div>
+                <div>
+                  <h4>Languages</h4>
+                  <p>English (Full professional) · Turkish (Fluent) · Urdu (Native) · Pashto (Native)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="publications-section" id="publications">
+        <div className="section-container">
+          <div className="section-header">
+            <div className="section-label">
+              <i className="fas fa-book-open" /> Publications
+            </div>
+            <h2 className="section-title">Journal Articles & Preprints</h2>
+            <p className="section-subtitle">Machine learning and computer vision for flatfish behaviour and organic aquaculture</p>
+          </div>
+          <article className="pub-card fade-in">
+            <div className="pub-type">
+              <i className="fas fa-file-alt" /> Journal article · 2025
+            </div>
+            <h3 className="pub-title">Automated Prediction of Spawning Nights Using Machine Learning Analysis of Flatfish Behaviour</h3>
+            <p className="pub-authors">
+              <strong>Abdul Qadir</strong> et al.
+            </p>
+            <p className="pub-venue">Smart Agricultural Technology. DOI: 10.1016/j.atech.2025.101668</p>
+            <div className="pub-links">
+              <a href="https://doi.org/10.1016/j.atech.2025.101668" target="_blank" rel="noreferrer" className="pub-link">
+                <i className="fas fa-external-link-alt" /> DOI
+              </a>
+            </div>
+          </article>
+          <article className="pub-card fade-in fade-in-delay-1">
+            <div className="pub-type">
+              <i className="fas fa-file-alt" /> Journal · resubmitted after peer review · 2026
+            </div>
+            <h3 className="pub-title">
+              In vitro fertilisation procedure assisted with computer vision models for organic Senegalese sole (
+              <em>Solea senegalensis</em>) culture
+            </h3>
+            <p className="pub-authors">
+              <strong>Abdul Qadir</strong> et al.
+            </p>
+            <p className="pub-venue">
+              General and Comparative Endocrinology (resubmitted after peer review) / bioRxiv. DOI:
+              10.64898/2026.02.26.707220
+            </p>
+            <div className="pub-links">
+              <a href="https://doi.org/10.64898/2026.02.26.707220" target="_blank" rel="noreferrer" className="pub-link">
+                <i className="fas fa-external-link-alt" /> DOI
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section className="experience-section" id="experience">
+        <div className="section-container">
+          <div className="section-header">
+            <div className="section-label">
+              <i className="fas fa-briefcase" /> Experience
+            </div>
+            <h2 className="section-title">Research, Teaching & Engineering</h2>
+          </div>
+          <div className="timeline">
+            {jobs.map((job) => (
+              <div className="timeline-item fade-in" key={job.role}>
+                <div className="timeline-header">
+                  <span className="timeline-role">{job.role}</span>
+                  <span className="timeline-date">{job.date}</span>
+                </div>
+                <div className="timeline-company">
+                  <i className="fas fa-university" /> {job.company}
+                </div>
+                <ul className="timeline-bullets">
+                  {job.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="education-section" id="education">
+        <div className="section-container">
+          <div className="section-header">
+            <div className="section-label">
+              <i className="fas fa-graduation-cap" /> Education
+            </div>
+            <h2 className="section-title">Academic Background</h2>
+          </div>
+          <div className="edu-grid">
+            <div className="edu-card current fade-in">
+              <span className="current-badge">Cum Laude</span>
+              <div className="edu-icon">
+                <i className="fas fa-microscope" />
+              </div>
+              <div className="edu-degree">PhD in Computer Science and Mathematics Security</div>
+              <div className="edu-school">Universitat Rovira i Virgili (URV)</div>
+              <div className="edu-details">Tarragona, Spain · Aug 2022 – Sep 2026 · Conducted at IRTA</div>
+              <div className="edu-focus">
+                Thesis defended 21 September 2026. Sobresaliente Cum Laude, awarded unanimously. MSCA COFUND Martí i
+                Franquès Fellow.
+              </div>
+            </div>
+            <div className="edu-card fade-in fade-in-delay-1">
+              <div className="edu-icon">
+                <i className="fas fa-server" />
+              </div>
+              <div className="edu-degree">MSc in Information Technology</div>
+              <div className="edu-school">Altınbaş University</div>
+              <div className="edu-details">Istanbul, Turkey · 2017 – 2020</div>
+              <div className="edu-focus">Erasmus+ exchange year at Heidelberg University, Germany.</div>
+            </div>
+            <div className="edu-card fade-in fade-in-delay-2">
+              <div className="edu-icon">
+                <i className="fas fa-graduation-cap" />
+              </div>
+              <div className="edu-degree">BSc in Computer Science</div>
+              <div className="edu-school">Iqra University</div>
+              <div className="edu-details">Pakistan · 2010 – 2014</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="conferences-section" id="conferences">
+        <div className="section-container">
+          <div className="section-header">
+            <div className="section-label">
+              <i className="fas fa-chalkboard-teacher" /> Conferences
+            </div>
+            <h2 className="section-title">Conference Presentations</h2>
+          </div>
+          <div className="conf-grid">
+            <article className="conf-card fade-in">
+              <div className="conf-year">
+                <i className="fas fa-calendar-alt" /> 2026
+              </div>
+              <h3 className="conf-name">International Symposium on Reproductive Physiology of Fish (ISRPF)</h3>
+              <div className="conf-location">
+                <i className="fas fa-map-marker-alt" /> Australia
+              </div>
+            </article>
+            <article className="conf-card fade-in fade-in-delay-1">
+              <div className="conf-year">
+                <i className="fas fa-calendar-alt" /> 2025
+              </div>
+              <h3 className="conf-name">European Aquaculture Society Conference (EAS)</h3>
+              <div className="conf-location">
+                <i className="fas fa-map-marker-alt" /> Valencia, Spain
+              </div>
+            </article>
+            <article className="conf-card fade-in fade-in-delay-2">
+              <div className="conf-year">
+                <i className="fas fa-calendar-alt" /> 2024
+              </div>
+              <h3 className="conf-name">International Symposium on Reproductive Physiology of Fish (ISRPF)</h3>
+              <div className="conf-location">
+                <i className="fas fa-map-marker-alt" /> Crete, Greece
+              </div>
+            </article>
+            <article className="conf-card fade-in fade-in-delay-3">
+              <div className="conf-year">
+                <i className="fas fa-calendar-alt" /> 2023
+              </div>
+              <h3 className="conf-name">European Aquaculture Society Conference (EAS)</h3>
+              <div className="conf-location">
+                <i className="fas fa-map-marker-alt" /> Rimini, Italy
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="projects-section" id="skills">
+        <div className="section-container">
+          <div className="section-header">
+            <div className="section-label">
+              <i className="fas fa-tools" /> Technical Skills
+            </div>
+            <h2 className="section-title">Research Interests & Tools</h2>
+          </div>
+          <div className="skills-grid">
+            {skillGroups.map((group) => (
+              <div className="skill-category fade-in" key={group.title}>
+                <div className="skill-cat-header">
+                  <div className="skill-cat-icon">
+                    <i className={group.icon} />
+                  </div>
+                  <span className="skill-cat-title">{group.title}</span>
+                </div>
+                <div className="skill-tags">
+                  {group.tags.map((tag) => (
+                    <span className="skill-tag" key={tag}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="gallery-section" id="gallery">
+        <div className="section-container">
+          <div className="section-header">
+            <div className="section-label">
+              <i className="fas fa-camera" /> Gallery
+            </div>
+            <h2 className="section-title">PhD Defense, IRTA & Conferences</h2>
+            <p className="section-subtitle">Thesis defense at URV in September 2026, work at IRTA La Ràpita, and conference photographs</p>
+          </div>
+          <Gallery />
+        </div>
+      </section>
+
+      <section className="contact-section" id="contact">
+        <div className="section-container">
+          <div className="section-header">
+            <div className="section-label">
+              <i className="fas fa-paper-plane" /> Get in Touch
+            </div>
+            <h2 className="section-title">Contact</h2>
+            <p className="section-subtitle">
+              Computer science, machine learning, and computer vision. Open to research collaborations and postdoctoral opportunities.
+            </p>
+          </div>
+          <div className="contact-grid">
+            <a href="mailto:qadirabdul20@yahoo.com" className="contact-card fade-in">
+              <i className="fas fa-envelope" />
+              <h4>Email</h4>
+              <p>qadirabdul20@yahoo.com</p>
+            </a>
+            <a href="tel:+34624568203" className="contact-card fade-in fade-in-delay-1">
+              <i className="fas fa-phone" />
+              <h4>Phone</h4>
+              <p>+34 624 568 203</p>
+            </a>
+            <a href="https://github.com/abdulqadirtr" target="_blank" rel="noreferrer" className="contact-card fade-in fade-in-delay-2">
+              <i className="fab fa-github" />
+              <h4>GitHub</h4>
+              <p>github.com/abdulqadirtr</p>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/abdul-qadir-009607bb"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-card fade-in fade-in-delay-3"
+            >
+              <i className="fab fa-linkedin" />
+              <h4>LinkedIn</h4>
+              <p>Connect with me</p>
+            </a>
+            <a href="/docs/Abdul_Qadir_Academic_CV.pdf" target="_blank" rel="noreferrer" className="contact-card fade-in fade-in-delay-4">
+              <i className="fas fa-file-pdf" />
+              <h4>Academic CV</h4>
+              <p>Download PDF</p>
+            </a>
+            <div className="contact-card fade-in fade-in-delay-4">
+              <i className="fas fa-map-marker-alt" />
+              <h4>Based in</h4>
+              <p>Tarragona, Catalonia, Spain</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

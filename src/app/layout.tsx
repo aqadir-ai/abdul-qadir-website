@@ -1,52 +1,49 @@
 import type { Metadata } from "next";
-import { Figtree, Instrument_Serif } from "next/font/google";
+import { Inter } from "next/font/google";
+import { SiteShell } from "@/components/SiteShell";
 import "./globals.css";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
-  title: "Abdul Qadir — AI Engineer & Researcher",
+  title: "Abdul Qadir — PhD | Computer Science, Machine Learning & Computer Vision",
   description:
-    "AI developer and PhD researcher in computer science and mathematics — deep learning, agentic AI, and security in robotics. Based in Lleida, Spain. Available across Spain, the EU, and Türkiye.",
+    "Abdul Qadir, PhD in Computer Science and Mathematics Security (Sobresaliente Cum Laude, Universitat Rovira i Virgili). Marie Skłodowska-Curie Fellow at IRTA. Machine learning, computer vision, and quantitative modelling for aquaculture.",
   keywords: [
     "Abdul Qadir",
-    "AI engineer",
-    "deep learning",
-    "agentic AI",
-    "robotics security",
-    "Embedica",
+    "PhD",
+    "Computer Vision",
+    "Deep Learning",
+    "AI",
+    "Aquaculture",
     "URV",
-    "Lleida",
+    "Universitat Rovira i Virgili",
+    "Marie Skłodowska-Curie",
+    "IRTA",
   ],
   authors: [{ name: "Abdul Qadir" }],
   openGraph: {
-    title: "Abdul Qadir — AI Engineer & Researcher",
+    title: "Abdul Qadir — PhD | Computer Science, Machine Learning & Computer Vision",
     description:
-      "Deep learning, agentic AI, and security in robotics. AI Engineer at Embedica. PhD at Universitat Rovira i Virgili.",
+      "PhD in Computer Science and Mathematics Security, Universitat Rovira i Virgili. Marie Skłodowska-Curie Fellow at IRTA.",
     type: "website",
-    locale: "en_GB",
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${figtree.variable} ${instrument.variable} h-full antialiased`}
-    >
-      <body className="site-shell min-h-full flex flex-col font-sans">
-        {children}
+    <html lang="en" className={inter.className}>
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        />
+      </head>
+      <body>
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );
